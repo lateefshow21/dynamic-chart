@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Chart</title>
+  <style>
+    body { background: #f1f2f6; height: 100vh; display: flex; justify-content: center; align-items: center; margin: 0; }
+    canvas { background: white; border-radius: 16px; }
+  </style>
+</head>
+<body>
+  <canvas id="chart" width="400" height="300"></canvas>
+  <script>
+    const ctx = document.getElementById('chart').getContext('2d');
+    const data = [12, 19, 3, 5, 2, 3];
+    const barWidth = 50;
+    const max = Math.max(...data);
+    data.forEach((val, i) => {
+      const height = (val / max) * 200;
+      ctx.fillStyle = '#00d2d3';
+      ctx.fillRect(i * 60 + 50, 250 - height, barWidth, height);
+      ctx.fillStyle = '#2c3e50';
+      ctx.fillText(val, i * 60 + 65, 240 - height);
+    });
+  </script>
+</body>
+</html>
